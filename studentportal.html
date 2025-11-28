@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Student Attendance Portal</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #eef2f3;
+            margin: 0;
+            padding: 0;
+        }
+
+        h2 {
+            background: #007bff;
+            color: white;
+            padding: 15px;
+            text-align: center;
+            margin: 0;
+        }
+
+        table {
+            width: 80%;
+            margin: 30px auto;
+            border-collapse: collapse;
+            background: white;
+            border-radius: 10px;
+            overflow: hidden;
+        }
+
+        th {
+            background: #0056d6;
+            color: white;
+            padding: 12px;
+        }
+
+        td {
+            padding: 12px;
+            border: 1px solid #ddd;
+            text-align: center;
+        }
+
+        button {
+            padding: 8px 12px;
+            border: none;
+            cursor: pointer;
+            margin: 3px;
+            border-radius: 5px;
+            color: white;
+            font-size: 14px;
+        }
+
+        .present { background-color: green; }
+        .absent { background-color: red; }
+        .reset-row { background-color: gray; }
+
+        #controls {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        #resetAll, #submit {
+            padding: 12px 20px;
+            margin: 10px;
+            font-size: 16px;
+            border-radius: 8px;
+        }
+
+        #resetAll { background: #ff4444; }
+        #submit { background: #28a745; }
+    </style>
+</head>
+<body>
+
+<h2>📘 Student Attendance Management System</h2>
+
+<table>
+    <tr>
+        <th>Roll No</th>
+        <th>Student Name</th>
+        <th>Status</th>
+        <th>Action</th>
+    </tr>
+
+    <!-- Repeat student rows -->
+    <script>
+        const students = [
+            "Arjun", "Seetha", "Kiran", "Rahul", "Meera",
+            "Sahana", "Yash", "Vishal", "Pooja", "Sanjana"
+        ];
+    </script>
+
+    <tbody id="studentList"></tbody>
+</table>
+
+<div id="controls">
+    <button id="resetAll">🔁 Reset All</button>
+    <button id="submit">✔ Submit Attendance</button>
+</div>
+
+<script>
+let tbody = document.getElementById("studentList");
+
+students.forEach((name, i) => {
+    tbody.innerHTML += `
+    <tr>
+        <td>${i + 1}</td>
+        <td>${name}</td>
+        <td class="status">Not Marked</td>
+        <td>
+            <button class="present" onclick="markAttendance(this,'Present')">Present</button>
+            <button class="absent" onclick="markAttendance(this,'Absent')">Absent</button>
+            <button class="reset-row" onclick="markAttendance(this,'Not Marked')">Reset</button>
+        </td>
+    </tr>`;
+});
+
+function markAttendance(button, status){
+    let row = button.parentElement.parentElement;
+    let statusCell = row.querySelector(".status");
+    statusCell.innerText = status;
+
+    statusCell.style.color = (status === "Present") ? "green" :
+                             (status === "Absent") ? "red" : "black";
+}
+
+// Reset All Button
+document.getElementById("resetAll").onclick = () => {
+    document.querySelectorAll(".status").forEach(cell => {
+        cell.innerText = "Not Marked";
+        cell.style.color = "black";
+    });
+    alert("All records reset successfully!");
+};
+
+// Submit Attendance
+document.getElementById("submit").onclick = () => {
+    let presentCount = 0, absentCount = 0;
+
+    document.querySelectorAll(".status").forEach(cell => {
+        if(cell.innerText === "Present") presentCount++;
+        if(cell.innerText === "Absent") absentCount++;
+    });
+
+    alert(`📌 Attendance Submitted!\n\nPresent: ${presentCount}\nAbsent: ${absentCount}`);
+};
+</script>
+
+</body>
+</html>
